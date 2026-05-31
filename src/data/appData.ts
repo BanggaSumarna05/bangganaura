@@ -241,7 +241,7 @@ export const appData: AppDataConfig = {
     moments: [
       {
         url: "/foto/foto%20berdua%20pertamakali.jpeg",
-        caption: "Hari Pertama Kita ✨"
+        caption: "Foto Pertama Kita ✨"
       },
       {
         url: "/foto/WhatsApp%20Image%202026-05-31%20at%2022.29.241.jpeg",

@@ -104,7 +104,7 @@ export default function FormExpressionScene({ onNext }: FormExpressionSceneProps
                   setError('');
                 }}
                 maxLength={30}
-                placeholder="Contoh: Princess-nya Kamu, Chayank, Bubby, Cantik..."
+                placeholder="Contoh: Sayangku, Cantikku, Cintaku, Pacarku Tersayang..."
                 className="w-full bg-white border-3 border-black px-4 py-3 rounded-xl font-space font-extrabold text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#e60023] focus:border-[#e60023] placeholder-gray-400 shadow-[3px_3px_0px_#000] transition-all"
               />
             </div>

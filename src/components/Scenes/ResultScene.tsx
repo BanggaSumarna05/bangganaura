@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { appData } from '../../data/appData';
 import { Play, Pause, ChevronLeft, ChevronRight, HelpCircle } from 'lucide-react';
 import FallingHearts from '../UI/FallingHearts';
+import TurtleFlower from '../UI/TurtleFlower';
 
 interface ResultSceneProps {
   choice: string;
@@ -33,16 +34,16 @@ export default function ResultScene({ choice, onRestart, feelingExpression }: Re
   // Deep Talk States & Questions
   const [deepTalkIndex, setDeepTalkIndex] = useState(0);
   const deepTalkQuestions = [
-    "Berapa kali kita boleh melakukan kesalahan yang sama sebelum salah satu dari kita memutuskan bahwa \"memaafkan\" sudah gak lagi cukup?",
-    "Kalau nanti rasa bosan melanda dan percikan cintanya mulai hilang, hal apa yang mau kita jadikan jangkar/alasan untuk tetap memilih bertahan?",
-    "Bagian mana dari luka masa lalumu yang sampai sekarang masih sensitif, dan gimana cara aku biar gak sengaja menyenggol luka itu?",
-    "Pernah gak kamu merasa terbebani dengan ekspektasiku, tapi kamu memilih diam dan pura-pura oke karena takut memicu pertengkaran?",
-    "Saat kita lagi berbeda pendapat, di titik mana kamu mulai merasa aku gak lagi mendengarkan sudut pandangmu, melainkan cuma mau menang sendiri?",
-    "Apa satu ketakutan terbesar kamu tentang masa depan kita berdua yang selama ini sengaja kamu simpan sendiri?",
-    "Gimana cara kita mendefinisikan 'ruang sendiri' (me-time) supaya kita tetap bisa tumbuh sebagai individu tanpa membuat salah satunya merasa diabaikan?",
-    "Sifat atau kebiasaan burukku yang mana yang paling menguji batas kesabaran dan kedewasaan kamu sejauh ini?",
-    "Kalau suatu saat kita harus menghadapi fase sulit (secara karir atau finansial), komitmen apa yang harus tetap kita pegang kuat-kuat agar hubungan kita gak ikut retak?",
-    "Di luar kata \"I love you\" atau pujian fisik, tindakan nyata apa dari aku yang paling berhasil membuat kamu merasa ditenangkan dan dicintai seutuhnya?"
+    "Dari semua momen yang udah kita lewati selama ini, momen mana yang paling bikin kamu sadar kalau aku adalah orang yang tepat buat kamu?",
+    "Selama kita sama-sama, perubahan positif apa yang paling kamu rasain ada di dalam diri kamu berkat hubungan kita ini?",
+    "Hal sederhana apa yang sering aku lakuin selama ini, yang tanpa aku sadari sebenarnya selalu berhasil bikin kamu ngerasa sangat dicintai?",
+    "Kalau kamu disuruh milih satu hari terbaik dalam hubungan kita selama ini untuk diulang kembali, hari mana yang bakal kamu pilih dan kenapa?",
+    "Dari sekian banyak hal yang udah kita lewati bareng, momen mana yang paling bikin kamu bangga banget sama kekuatan hubungan kita?",
+    "Apa satu hal dari sifatku selama ini yang selalu berhasil bikin kamu jatuh cinta lagi dan lagi, walau kadang kita lagi berantem kecil?",
+    "Selama kita menjalin hubungan, hal apa dari cara kita berkomunikasi yang menurut kamu paling membuat kita selalu bisa baikan lagi?",
+    "Menurut kamu, apa satu pondasi terkuat yang udah berhasil kita bangun berdua selama ini yang nggak akan mudah goyah?",
+    "Dari semua kejutan, perhatian, atau hal-hal kecil yang udah kita lalui selama ini, mana yang paling berkesan dan selalu kamu ingat sebelum tidur?",
+    "Di luar kata kata sayang, tindakan nyata apa yang selama ini paling ampuh bikin hatimu tenang kalau kamu lagi banyak masalah atau capek?"
   ];
 
   const handleNextDeepTalk = () => {
@@ -704,6 +705,10 @@ export default function ResultScene({ choice, onRestart, feelingExpression }: Re
 
             </div>
 
+          </div>
+
+          <div className="border-t-3 border-black pt-6 pb-2 px-4 flex flex-col items-center w-full">
+            <TurtleFlower />
           </div>
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-6 border-t-3 border-black pt-6">
