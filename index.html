@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BanggaNaura</title>
+    <script>
+      // Highly robust patch for window.fetch to make it compatible with sandboxed iframes.
+      // Defining both a getter and setter prevents "Cannot set property fetch of #<Window> which has only a getter" errors.
+      (function() {
+        try {
+          let currentFetch = window.fetch;
+          const descriptor = {
+            get: function() {
+              return currentFetch;
+            },
+            set: function(val) {
+              currentFetch = val;
+            },
+            configurable: true,
+            enumerable: true
+          };
+
+          // Try redefining on window
+          try {
+            Object.defineProperty(window, 'fetch', descriptor);
+          } catch (e) {
+            console.warn("Could not redefine fetch directly on window:", e);
+          }
+
+          // Try redefining on Window.prototype if applicable
+          if (typeof Window !== 'undefined' && Window.prototype) {
+            try {
+              Object.defineProperty(Window.prototype, 'fetch', descriptor);
+            } catch (e) {
+              console.warn("Could not redefine fetch on Window.prototype:", e);
+            }
+          }
+
+          // Try redefining on window's prototype chain
+          if (window.__proto__) {
+            try {
+              Object.defineProperty(window.__proto__, 'fetch', descriptor);
+            } catch (e) {
+              console.warn("Could not redefine fetch on window.__proto__:", e);
+            }
+          }
+        } catch (globalError) {
+          console.error("Critical error inside fetch bypass patch:", globalError);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

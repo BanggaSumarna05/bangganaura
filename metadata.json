@@ -1,0 +1,6 @@
+{
+  "name": "Year of Love",
+  "description": "Interactive Y2K Retro-Pop and Neo-Brutalism matchmaking experience using GSAP animations",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
